@@ -139,19 +139,64 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+# ---------------------------------------------------------
+# 2. CASE-INSENSITIVE MAIN-FOLDER & RECURSIVE CSV LOADER
+# ---------------------------------------------------------
+REQUIRED_TABLES = [
+    "city",
+    "continent",
+    "country",
+    "item",
+    "mode",
+    "region",
+    "transaction",
+    "type",
+    "user",
+]
 
-# ---------------------------------------------------------
-# 2. DATA LOADING & RELATIONAL SCHEMA MERGING
-# ---------------------------------------------------------
-def read_csv_safe(filepath):
+
+def read_csv_safe(file_or_path):
     for enc in ("utf-8", "latin1", "cp1252"):
         try:
-            df = pd.read_csv(filepath, encoding=enc)
+            if hasattr(file_or_path, "seek"):
+                file_or_path.seek(0)
+            df = pd.read_csv(file_or_path, encoding=enc)
             df.columns = [c.strip() for c in df.columns]
             return df
         except UnicodeDecodeError:
             continue
-    return pd.read_csv(filepath, encoding="latin1", errors="replace")
+    if hasattr(file_or_path, "seek"):
+        file_or_path.seek(0)
+    return pd.read_csv(file_or_path, encoding="latin1", errors="replace")
+
+
+def discover_csv_files():
+    """Checks main root folder first, then searches subdirectories case-insensitively."""
+    app_dir = os.path.dirname(os.path.abspath(__file__))
+    cwd_dir = os.getcwd()
+    found = {}
+
+    # Priority 1: Check main root directory directly
+    for root_dir in [app_dir, cwd_dir]:
+        if os.path.isdir(root_dir):
+            for fname in os.listdir(root_dir):
+                if fname.lower().endswith(".csv"):
+                    stem = os.path.splitext(fname)[0].lower().strip()
+                    if stem in REQUIRED_TABLES and stem not in found:
+                        found[stem] = os.path.join(root_dir, fname)
+
+    # Priority 2: Search subdirectories if any table is still missing
+    if len(found) < len(REQUIRED_TABLES):
+        for root_dir in [app_dir, cwd_dir]:
+            for dirpath, _, filenames in os.walk(root_dir):
+                if any(skip in dirpath for skip in [".git", "venv", "__pycache__"]):
+                    continue
+                for fname in filenames:
+                    if fname.lower().endswith(".csv"):
+                        stem = os.path.splitext(fname)[0].lower().strip()
+                        if stem in REQUIRED_TABLES and stem not in found:
+                            found[stem] = os.path.join(dirpath, fname)
+    return found
 
 
 def find_col(df, candidates):
@@ -163,27 +208,7 @@ def find_col(df, candidates):
 
 
 @st.cache_data
-def load_and_merge_data():
-    base_dir = "data" if os.path.exists("data") else "."
-    required = [
-        "city",
-        "continent",
-        "country",
-        "item",
-        "mode",
-        "region",
-        "transaction",
-        "type",
-        "user",
-    ]
-    tables = {}
-    for name in required:
-        path = os.path.join(base_dir, f"{name}.csv")
-        if not os.path.exists(path):
-            st.error(f"Missing required dataset file: `{path}`. Please place all 9 CSV files inside the `data/` folder.")
-            st.stop()
-        tables[name] = read_csv_safe(path)
-
+def build_merged_dataset(tables):
     tx = tables["transaction"].copy()
     item = tables["item"].copy()
     user = tables["user"].copy()
@@ -286,11 +311,11 @@ def load_and_merge_data():
 
     col_map = {
         "AttractionName": find_col(df, ["Attraction", "AttractionName", "ItemName", "Title"]),
-        "AttractionType": type_name_col if type_name_col in df.columns else find_col(df, ["AttractionType", "Type"]),
-        "City": city_name_col if city_name_col in df.columns else find_col(df, ["CityName", "City"]),
-        "Country": country_name_col if country_name_col in df.columns else find_col(df, ["Country", "CountryName"]),
-        "Continent": cont_name_col if cont_name_col in df.columns else find_col(df, ["Continent"]),
-        "VisitMode": mode_name_col if mode_name_col in df.columns else find_col(df, ["VisitMode", "ModeName"]),
+        "AttractionType": type_name_col if (type_name_col and type_name_col in df.columns) else find_col(df, ["AttractionType", "Type"]),
+        "City": city_name_col if (city_name_col and city_name_col in df.columns) else find_col(df, ["CityName", "City"]),
+        "Country": country_name_col if (country_name_col and country_name_col in df.columns) else find_col(df, ["Country", "CountryName"]),
+        "Continent": cont_name_col if (cont_name_col and cont_name_col in df.columns) else find_col(df, ["Continent"]),
+        "VisitMode": mode_name_col if (mode_name_col and mode_name_col in df.columns) else find_col(df, ["VisitMode", "ModeName"]),
         "Rating": find_col(df, ["Rating", "UserRating", "Score"]),
         "VisitYear": find_col(df, ["VisitYear", "Year"]),
         "VisitMonth": find_col(df, ["VisitMonth", "Month"]),
@@ -425,9 +450,6 @@ def train_ml_models(df: pd.DataFrame):
 # ---------------------------------------------------------
 # 5. MAIN UI: MY TRAVEL PLANNER
 # ---------------------------------------------------------
-df = load_and_merge_data()
-reg_model, enc_reg, clf_model, enc_clf, catalog, rec_enc, item_matrix = train_ml_models(df)
-
 st.markdown(
     """
     <div class="mmt-hero">
@@ -440,6 +462,35 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
+discovered_paths = discover_csv_files()
+tables = {name: read_csv_safe(path) for name, path in discovered_paths.items()}
+missing_tables = [t for t in REQUIRED_TABLES if t not in tables]
+
+if missing_tables:
+    st.warning(
+        f"⚠️ Missing CSV files in the main folder: **{', '.join(m + '.csv' for m in missing_tables)}**."
+    )
+    st.info(
+        "Upload all 9 CSV files directly into your GitHub main folder next to `app.py`, OR select and upload them below right now:"
+    )
+    uploaded_files = st.file_uploader(
+        "📂 Select and upload your 9 CSV files (city, continent, country, item, mode, region, transaction, type, user)",
+        type=["csv"],
+        accept_multiple_files=True,
+    )
+    if uploaded_files:
+        for uf in uploaded_files:
+            stem = os.path.splitext(uf.name)[0].lower().strip()
+            if stem in REQUIRED_TABLES:
+                tables[stem] = read_csv_safe(uf)
+
+    still_missing = [t for t in REQUIRED_TABLES if t not in tables]
+    if still_missing:
+        st.stop()
+
+df = build_merged_dataset(tables)
+reg_model, enc_reg, clf_model, enc_clf, catalog, rec_enc, item_matrix = train_ml_models(df)
 
 c1, c2, c3, c4, c5 = st.columns(5)
 
@@ -484,9 +535,9 @@ tab_rec, tab_reg, tab_clf = st.tabs(
 # TAB 1: RECOMMENDATION ENGINE + PACKAGES + REAL IMAGES
 # ---------------------------------------------------------
 with tab_rec:
-    q_continent = sel_continent if sel_continent != "All Continents" else catalog["Continent"].mode()[0]
-    q_country = sel_country if sel_country != "All Countries" else catalog["Country"].mode()[0]
-    q_type = sel_type if sel_type != "All Categories" else catalog["AttractionType"].mode()[0]
+    q_continent = sel_continent if sel_continent != "All Continents" else catalog["Continent"].mode().iloc[0]
+    q_country = sel_country if sel_country != "All Countries" else catalog["Country"].mode().iloc[0]
+    q_type = sel_type if sel_type != "All Categories" else catalog["AttractionType"].mode().iloc[0]
 
     query_df = pd.DataFrame(
         [
