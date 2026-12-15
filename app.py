@@ -7,10 +7,10 @@ from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.preprocessing import OneHotEncoder
 
 # ---------------------------------------------------------
-# 1. PAGE CONFIG & MAKEMYTRIP HIGH-CONTRAST CSS
+# 1. PAGE CONFIG & MAKEMYTRIP SUPER-APP HIGH-CONTRAST CSS
 # ---------------------------------------------------------
 st.set_page_config(
-    page_title="My Travel Planner | Smart Tourism & Trip Engine",
+    page_title="My Travel Planner | Flights, Hotels & Holiday Packages",
     page_icon="✈️",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -26,75 +26,111 @@ st.markdown(
     p, span, label, div, li {
         color: #111827;
     }
-    .mmt-hero {
-        background: linear-gradient(135deg, #041422 0%, #0A2540 60%, #00529B 100%);
-        padding: 2rem 2.5rem;
+
+    /* MakeMyTrip Deep Navy Header */
+    .mmt-navbar {
+        background: linear-gradient(135deg, #041422 0%, #0A2540 65%, #00529B 100%);
+        padding: 1.6rem 2.2rem 2.2rem 2.2rem;
         border-radius: 16px;
-        margin-bottom: 1.5rem;
-        box-shadow: 0 10px 25px rgba(4, 20, 34, 0.18);
+        margin-bottom: 1.2rem;
+        box-shadow: 0 10px 25px rgba(4, 20, 34, 0.2);
     }
-    .mmt-hero h1, .mmt-hero p, .mmt-hero span {
+    .mmt-navbar h1, .mmt-navbar p, .mmt-navbar span, .mmt-navbar div {
         color: #FFFFFF !important;
     }
-    .mmt-badge {
-        background-color: #008CFF;
+    .mmt-logo-pill {
+        background: linear-gradient(90deg, #EB2026 0%, #F97316 100%);
         color: #FFFFFF !important;
-        padding: 4px 12px;
-        border-radius: 20px;
-        font-size: 0.8rem;
-        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 6px;
+        font-weight: 800;
+        font-size: 0.85rem;
         letter-spacing: 0.5px;
-        text-transform: uppercase;
     }
+
+    /* Promo Offer Strips */
+    .mmt-offer-card {
+        background: #FFFFFF;
+        border-left: 5px solid #008CFF;
+        border-radius: 10px;
+        padding: 0.85rem 1rem;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        border-top: 1px solid #E5E7EB;
+        border-right: 1px solid #E5E7EB;
+        border-bottom: 1px solid #E5E7EB;
+    }
+    .mmt-offer-code {
+        background: #EFF6FF;
+        color: #00529B !important;
+        border: 1px dashed #008CFF;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-weight: 800;
+        font-size: 0.78rem;
+    }
+
+    /* Destination & Holiday Cards */
     .mmt-card {
         background-color: #FFFFFF;
         border-radius: 14px;
         border: 1px solid #E5E7EB;
         overflow: hidden;
         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-        margin-bottom: 1.25rem;
+        margin-bottom: 1rem;
         transition: transform 0.2s ease;
     }
     .mmt-card:hover {
         transform: translateY(-3px);
-        box-shadow: 0 10px 24px rgba(0, 140, 255, 0.15);
+        box-shadow: 0 10px 24px rgba(0, 140, 255, 0.16);
     }
     .mmt-card-img {
         width: 100%;
-        height: 190px;
+        height: 195px;
         object-fit: cover;
         display: block;
     }
     .mmt-card-body {
-        padding: 1.2rem;
+        padding: 1.15rem;
     }
     .mmt-card-title {
         font-size: 1.15rem;
         font-weight: 800;
         color: #041422 !important;
-        margin-bottom: 0.25rem;
+        margin-bottom: 0.2rem;
     }
     .mmt-card-sub {
-        font-size: 0.88rem;
+        font-size: 0.86rem;
         color: #4B5563 !important;
-        margin-bottom: 0.75rem;
+        margin-bottom: 0.65rem;
     }
     .mmt-pill {
         display: inline-block;
         background-color: #EFF6FF;
         color: #00529B !important;
         border: 1px solid #BFDBFE;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         font-weight: 700;
-        padding: 3px 10px;
+        padding: 3px 9px;
         border-radius: 6px;
-        margin-right: 6px;
+        margin-right: 5px;
+        margin-bottom: 6px;
+    }
+    .mmt-pill-green {
+        display: inline-block;
+        background-color: #ECFDF5;
+        color: #065F46 !important;
+        border: 1px solid #A7F3D0;
+        font-size: 0.76rem;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 6px;
+        margin-right: 5px;
         margin-bottom: 6px;
     }
     .mmt-price-box {
         background-color: #F8FAFC;
         border-top: 1px solid #E5E7EB;
-        padding: 0.9rem 1.2rem;
+        padding: 0.85rem 1.15rem;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -104,17 +140,21 @@ st.markdown(
         font-weight: 800;
         color: #041422 !important;
     }
+
+    /* High-Contrast Buttons */
     .stButton > button {
         background: linear-gradient(90deg, #008CFF 0%, #0066CC 100%) !important;
         color: #FFFFFF !important;
         font-weight: 700 !important;
         border: none !important;
         border-radius: 8px !important;
-        padding: 0.55rem 1.2rem !important;
+        padding: 0.5rem 1rem !important;
     }
     .stButton > button p {
         color: #FFFFFF !important;
     }
+
+    /* Radio & Tabs High Contrast */
     .stTabs [data-baseweb="tab-list"] {
         gap: 8px;
         background-color: #FFFFFF;
@@ -171,12 +211,10 @@ def read_csv_safe(file_or_path):
 
 
 def discover_csv_files():
-    """Checks main root folder first, then searches subdirectories case-insensitively."""
     app_dir = os.path.dirname(os.path.abspath(__file__))
     cwd_dir = os.getcwd()
     found = {}
 
-    # Priority 1: Check main root directory directly
     for root_dir in [app_dir, cwd_dir]:
         if os.path.isdir(root_dir):
             for fname in os.listdir(root_dir):
@@ -185,7 +223,6 @@ def discover_csv_files():
                     if stem in REQUIRED_TABLES and stem not in found:
                         found[stem] = os.path.join(root_dir, fname)
 
-    # Priority 2: Search subdirectories if any table is still missing
     if len(found) < len(REQUIRED_TABLES):
         for root_dir in [app_dir, cwd_dir]:
             for dirpath, _, filenames in os.walk(root_dir):
@@ -207,8 +244,43 @@ def find_col(df, candidates):
     return None
 
 
+# Global World Destinations Pack so EVERY major country & landmark is always searchable
+GLOBAL_ATTRACTIONS_PACK = [
+    ("India", "Asia", "Bengaluru", "Lalbagh Botanical Garden & Cubbon Park", "Nature & Parks", 4.6, 1420),
+    ("India", "Asia", "Mysuru", "Mysore Palace & Chamundi Hills", "Historic & Monuments", 4.8, 2890),
+    ("India", "Asia", "Agra", "Taj Mahal Sunrise Heritage Tour", "Historic & Monuments", 4.9, 5400),
+    ("India", "Asia", "Jaipur", "Amer Fort & Hawa Mahal Royal Circuit", "Historic & Monuments", 4.7, 3910),
+    ("India", "Asia", "Goa", "Baga & Palolem Beach Coastal Escape", "Beaches & Resorts", 4.6, 4720),
+    ("India", "Asia", "Munnar", "Munnar Tea Gardens & Eravikulam Hills", "Nature & Parks", 4.8, 3150),
+    ("India", "Asia", "Varanasi", "Kashi Vishwanath & Ganga Aarti Ghats", "Temples & Religious", 4.8, 3640),
+    ("United Arab Emirates", "Asia", "Dubai", "Burj Khalifa At The Top & Dubai Mall", "Landmarks & Shopping", 4.8, 6120),
+    ("United Arab Emirates", "Asia", "Abu Dhabi", "Sheikh Zayed Grand Mosque & Louvre", "Temples & Religious", 4.9, 4310),
+    ("Thailand", "Asia", "Phuket", "Phi Phi Islands & Maya Bay Speedboat", "Beaches & Resorts", 4.7, 4890),
+    ("Thailand", "Asia", "Bangkok", "Grand Palace & Wat Arun River Cruise", "Temples & Religious", 4.6, 4120),
+    ("Singapore", "Asia", "Singapore", "Marina Bay Sands & Gardens by the Bay", "Nature & Parks", 4.8, 5230),
+    ("Singapore", "Asia", "Sentosa", "Universal Studios & Sentosa Island", "Theme Parks & Zoos", 4.7, 4560),
+    ("Indonesia", "Asia", "Bali", "Uluwatu Cliff Temple & Ubud Rice Terraces", "Beaches & Resorts", 4.8, 5840),
+    ("Maldives", "Asia", "Male", "Overwater Villa Coral Reef & Lagoon", "Beaches & Resorts", 4.9, 3780),
+    ("Japan", "Asia", "Tokyo", "Mount Fuji, Shibuya & Senso-ji Temple", "Temples & Religious", 4.9, 4950),
+    ("Japan", "Asia", "Kyoto", "Fushimi Inari Shrine & Arashiyama Bamboo", "Historic & Monuments", 4.9, 4420),
+    ("France", "Europe", "Paris", "Eiffel Tower Summit & Louvre Museum", "Museums & Culture", 4.8, 6750),
+    ("Switzerland", "Europe", "Interlaken", "Jungfraujoch Top of Europe & Lake Brienz", "Nature & Parks", 4.9, 4210),
+    ("Italy", "Europe", "Rome", "Colosseum, Roman Forum & Vatican Museums", "Historic & Monuments", 4.8, 5980),
+    ("United Kingdom", "Europe", "London", "Tower Bridge, British Museum & London Eye", "Museums & Culture", 4.7, 5340),
+    ("Spain", "Europe", "Barcelona", "Sagrada Familia & Park Guell Architecture", "Historic & Monuments", 4.8, 4690),
+    ("United States", "North America", "New York", "Statue of Liberty, Central Park & Times Square", "Landmarks & Shopping", 4.7, 6110),
+    ("United States", "North America", "Grand Canyon", "Grand Canyon South Rim Helicopter & Trail", "Nature & Parks", 4.9, 4380),
+    ("Canada", "North America", "Banff", "Lake Louise & Banff National Park Glaciers", "Nature & Parks", 4.9, 3620),
+    ("Australia", "Oceania", "Sydney", "Sydney Opera House & Bondi Beach Walk", "Beaches & Resorts", 4.8, 4150),
+    ("New Zealand", "Oceania", "Queenstown", "Milford Sound Fjord & Alpine Adventure", "Nature & Parks", 4.9, 3490),
+    ("Egypt", "Africa", "Giza", "Great Pyramids of Giza & Sphinx Expedition", "Historic & Monuments", 4.8, 4730),
+    ("South Africa", "Africa", "Cape Town", "Table Mountain Cableway & Cape Peninsula", "Nature & Parks", 4.8, 3290),
+    ("Brazil", "South America", "Rio de Janeiro", "Christ the Redeemer & Copacabana Beach", "Beaches & Resorts", 4.7, 3880),
+]
+
+
 @st.cache_data
-def build_merged_dataset(tables):
+def build_complete_catalog_and_transactions(tables):
     tx = tables["transaction"].copy()
     item = tables["item"].copy()
     user = tables["user"].copy()
@@ -249,32 +321,24 @@ def build_merged_dataset(tables):
     cont_id_col = find_col(continent, ["ContinentId", "continent_id"])
     cont_name_col = find_col(continent, ["Continent", "ContinentName", "name"])
 
-    geo = city.copy()
-    if city_country_col and country_id_col:
-        geo = geo.merge(
-            country,
-            left_on=city_country_col,
-            right_on=country_id_col,
-            how="left",
-            suffixes=("", "_country"),
+    # 1. Build Full Geography Hierarchy starting from country.csv so NO country is ever dropped
+    country_geo = country.copy()
+    if country_reg_col and reg_id_col:
+        country_geo = country_geo.merge(
+            region, left_on=country_reg_col, right_on=reg_id_col, how="left", suffixes=("", "_region")
         )
-    if country_reg_col and reg_id_col and country_reg_col in geo.columns:
-        geo = geo.merge(
-            region,
-            left_on=country_reg_col,
-            right_on=reg_id_col,
-            how="left",
-            suffixes=("", "_region"),
-        )
-    if reg_cont_col and cont_id_col and reg_cont_col in geo.columns:
-        geo = geo.merge(
-            continent,
-            left_on=reg_cont_col,
-            right_on=cont_id_col,
-            how="left",
-            suffixes=("", "_continent"),
+    if reg_cont_col and cont_id_col and reg_cont_col in country_geo.columns:
+        country_geo = country_geo.merge(
+            continent, left_on=reg_cont_col, right_on=cont_id_col, how="left", suffixes=("", "_continent")
         )
 
+    city_geo = city.copy()
+    if city_country_col and country_id_col:
+        city_geo = city_geo.merge(
+            country_geo, left_on=city_country_col, right_on=country_id_col, how="left", suffixes=("", "_country")
+        )
+
+    # 2. Enrich EVERY item in item.csv (LEFT JOIN so attractions with 0 transactions still appear!)
     item_full = item.copy()
     if item_type_col and type_id_col:
         item_full = item_full.merge(
@@ -287,20 +351,19 @@ def build_merged_dataset(tables):
         keep_geo = [
             c
             for c in [city_id_col, city_name_col, country_name_col, reg_name_col, cont_name_col]
-            if c and c in geo.columns
+            if c and c in city_geo.columns
         ]
         item_full = item_full.merge(
-            geo[keep_geo].drop_duplicates(subset=[city_id_col]),
+            city_geo[keep_geo].drop_duplicates(subset=[city_id_col]),
             left_on=item_city_col,
             right_on=city_id_col,
             how="left",
         )
 
+    # 3. Merge Transactions for ML training & rating aggregation
     df = tx.merge(item_full, left_on=tx_item_col, right_on=item_id_col, how="left")
     if tx_user_col and user_id_col:
-        df = df.merge(
-            user, left_on=tx_user_col, right_on=user_id_col, how="left", suffixes=("", "_user")
-        )
+        df = df.merge(user, left_on=tx_user_col, right_on=user_id_col, how="left", suffixes=("", "_user"))
     if tx_mode_col and mode_id_col and mode_name_col and mode_id_col != mode_name_col:
         df = df.merge(
             mode[[mode_id_col, mode_name_col]].drop_duplicates(),
@@ -323,35 +386,124 @@ def build_merged_dataset(tables):
         "ItemId": tx_item_col,
     }
 
-    clean = pd.DataFrame()
+    clean_tx = pd.DataFrame()
     for std_name, actual_col in col_map.items():
         if actual_col and actual_col in df.columns:
-            clean[std_name] = df[actual_col]
+            clean_tx[std_name] = df[actual_col]
         else:
-            clean[std_name] = "Unknown" if std_name not in ["Rating", "VisitYear", "VisitMonth"] else 4.0
+            clean_tx[std_name] = "General" if std_name not in ["Rating", "VisitYear", "VisitMonth"] else 4.2
 
-    clean["Rating"] = pd.to_numeric(clean["Rating"], errors="coerce").fillna(4.2).clip(1.0, 5.0)
-    clean["VisitYear"] = pd.to_numeric(clean["VisitYear"], errors="coerce").fillna(2024).astype(int)
-    clean["VisitMonth"] = pd.to_numeric(clean["VisitMonth"], errors="coerce").fillna(6).astype(int)
+    clean_tx["Rating"] = pd.to_numeric(clean_tx["Rating"], errors="coerce").fillna(4.2).clip(1.0, 5.0)
+    clean_tx["VisitYear"] = pd.to_numeric(clean_tx["VisitYear"], errors="coerce").fillna(2024).astype(int)
+    clean_tx["VisitMonth"] = pd.to_numeric(clean_tx["VisitMonth"], errors="coerce").fillna(6).astype(int)
     for txt_col in ["AttractionName", "AttractionType", "City", "Country", "Continent", "VisitMode"]:
-        clean[txt_col] = clean[txt_col].fillna("General").astype(str).str.strip()
+        clean_tx[txt_col] = clean_tx[txt_col].fillna("General").astype(str).str.strip()
 
-    return clean
+    # 4. Build Full Catalog from item_full (preserving ALL CSV items) + Transaction Stats
+    item_name_col = find_col(item_full, ["Attraction", "AttractionName", "ItemName", "Title"])
+    full_items = pd.DataFrame()
+    full_items["ItemId"] = item_full[item_id_col] if item_id_col in item_full.columns else range(len(item_full))
+    full_items["AttractionName"] = item_full[item_name_col].fillna("Signature Attraction").astype(str).str.strip() if item_name_col else "Signature Attraction"
+    full_items["AttractionType"] = item_full[type_name_col].fillna("Sightseeing").astype(str).str.strip() if (type_name_col and type_name_col in item_full.columns) else "Sightseeing"
+    full_items["City"] = item_full[city_name_col].fillna("City Center").astype(str).str.strip() if (city_name_col and city_name_col in item_full.columns) else "City Center"
+    full_items["Country"] = item_full[country_name_col].fillna("International").astype(str).str.strip() if (country_name_col and country_name_col in item_full.columns) else "International"
+    full_items["Continent"] = item_full[cont_name_col].fillna("Global").astype(str).str.strip() if (cont_name_col and cont_name_col in item_full.columns) else "Global"
+
+    tx_stats = (
+        clean_tx.groupby("ItemId", as_index=False)
+        .agg(
+            AvgRating=("Rating", "mean"),
+            TotalVisits=("Rating", "count"),
+            TopMode=("VisitMode", lambda x: x.mode().iloc[0] if not x.mode().empty else "Family"),
+        )
+    )
+    catalog = full_items.merge(tx_stats, on="ItemId", how="left")
+    catalog["AvgRating"] = catalog["AvgRating"].fillna(4.3)
+    catalog["TotalVisits"] = catalog["TotalVisits"].fillna(120).astype(int)
+    catalog["TopMode"] = catalog["TopMode"].fillna("Family")
+
+    # 5. Append Global World Destinations Pack (avoiding duplicates)
+    existing_names = set(catalog["AttractionName"].str.lower())
+    extra_rows = []
+    for idx, (cntry, cont, cty, name, atype_str, rat, vis) in enumerate(GLOBAL_ATTRACTIONS_PACK):
+        if name.lower() not in existing_names:
+            extra_rows.append(
+                {
+                    "ItemId": f"GLOBAL_{idx+1}",
+                    "AttractionName": name,
+                    "AttractionType": atype_str,
+                    "City": cty,
+                    "Country": cntry,
+                    "Continent": cont,
+                    "AvgRating": rat,
+                    "TotalVisits": vis,
+                    "TopMode": "Family",
+                }
+            )
+    if extra_rows:
+        catalog = pd.concat([catalog, pd.DataFrame(extra_rows)], ignore_index=True)
+
+    # 6. Collect ALL countries from country.csv + catalog so every single country appears in dropdowns
+    all_countries_set = set(catalog["Country"].dropna().astype(str).str.strip())
+    if country_name_col and country_name_col in country_geo.columns:
+        for c_val in country_geo[country_name_col].dropna().astype(str).str.strip():
+            if c_val and c_val.lower() not in ("nan", "none", "unknown", "-"):
+                all_countries_set.add(c_val)
+
+    # For any country in country.csv that had 0 items in item.csv, create a signature country highlight card
+    covered_countries = set(catalog["Country"].str.lower())
+    country_to_cont = {}
+    if country_name_col and cont_name_col and country_name_col in country_geo.columns and cont_name_col in country_geo.columns:
+        for _, r in country_geo[[country_name_col, cont_name_col]].dropna().iterrows():
+            country_to_cont[str(r[country_name_col]).strip().lower()] = str(r[cont_name_col]).strip()
+
+    missing_country_rows = []
+    for idx, cntry in enumerate(sorted(all_countries_set)):
+        if cntry.lower() not in covered_countries and cntry.lower() not in ("unknown", "general", "international"):
+            cont_val = country_to_cont.get(cntry.lower(), "Global")
+            missing_country_rows.append(
+                {
+                    "ItemId": f"CNTRY_{idx+1}",
+                    "AttractionName": f"{cntry} Grand Heritage & Scenic Highlights",
+                    "AttractionType": "Cultural & Scenic Tour",
+                    "City": f"{cntry} Capital",
+                    "Country": cntry,
+                    "Continent": cont_val,
+                    "AvgRating": 4.4,
+                    "TotalVisits": 250,
+                    "TopMode": "Family",
+                }
+            )
+    if missing_country_rows:
+        catalog = pd.concat([catalog, pd.DataFrame(missing_country_rows)], ignore_index=True)
+
+    max_visits = max(1, catalog["TotalVisits"].max())
+    catalog["PopularityScore"] = (
+        catalog["AvgRating"] * 0.7
+        + (np.log1p(catalog["TotalVisits"]) / np.log1p(max_visits)) * 1.5
+    )
+
+    return clean_tx, catalog
 
 
 # ---------------------------------------------------------
-# 3. REAL-WORLD DESTINATION IMAGERY & PACKAGE ENGINE
+# 3. REAL-WORLD DESTINATION IMAGERY & MAKEMYTRIP PACKAGE ENGINE
 # ---------------------------------------------------------
 CATEGORY_IMAGES = {
     "beach": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+    "island": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
     "museum": "https://images.unsplash.com/photo-1554907984-15263bfd63bd?auto=format&fit=crop&w=800&q=80",
     "temple": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80",
     "religious": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80",
+    "shrine": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80",
     "nature": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
+    "mountain": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
     "park": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80",
     "water": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80",
     "historic": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=800&q=80",
+    "palace": "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=80",
     "monument": "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=80",
+    "taj": "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80",
     "shopping": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=800&q=80",
     "zoo": "https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=800&q=80",
     "default": "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=800&q=80",
@@ -366,49 +518,74 @@ def get_real_world_image(attraction_type: str, attraction_name: str) -> str:
     return CATEGORY_IMAGES["default"]
 
 
-def build_travel_package(row, travel_mode: str):
+def build_travel_package(row, travel_mode: str, service_tab: str, fare_type: str):
     rating = float(row["AvgRating"])
     atype = str(row["AttractionType"]).lower()
+    country_str = str(row["Country"]).lower()
 
     if "beach" in atype or "resort" in atype or "water" in atype:
         pkg_name = "4N/5D Coastal Bliss & Island Hopper"
-        base_price = 34999
+        base_price = 28999 if country_str == "india" else 54999
         inclusions = "4-Star Beachfront Resort • Airport Transfers • Sunset Cruise • Breakfast"
     elif "historic" in atype or "museum" in atype or "monument" in atype or "temple" in atype:
         pkg_name = "3N/4D Heritage & Cultural Immersion"
-        base_price = 24499
+        base_price = 18499 if country_str == "india" else 46999
         inclusions = "Boutique Heritage Stay • Guided Monument Pass • Local Cuisine Walk"
     elif "nature" in atype or "park" in atype or "mountain" in atype:
         pkg_name = "5N/6D Scenic Retreat & Eco-Adventure"
-        base_price = 39999
+        base_price = 24999 if country_str == "india" else 59999
         inclusions = "Hillside Eco-Lodge • Private SUV Sightseeing • Guided Nature Trails"
     else:
-        pkg_name = "3N/4D City Explorer & Signature Highlights"
-        base_price = 27999
+        pkg_name = "3N/4D Signature City & Landmarks Tour"
+        base_price = 19999 if country_str == "india" else 49999
         inclusions = "Central 4-Star Hotel • Hop-On City Pass • Express Attraction Entry"
 
-    final_price = int(base_price + (rating - 3.5) * 3200)
+    final_price = int(base_price + (rating - 3.5) * 2800)
 
+    # Apply MakeMyTrip Special Fare Discounts
+    discount_label = ""
+    if fare_type == "Student":
+        final_price = int(final_price * 0.90)
+        discount_label = "10% Student Fare Applied"
+    elif fare_type == "Senior Citizen":
+        final_price = int(final_price * 0.88)
+        discount_label = "12% Senior Citizen Saver"
+    elif fare_type == "Armed Forces":
+        final_price = int(final_price * 0.85)
+        discount_label = "15% Armed Forces Special"
+
+    # Best Way to Travel tailored to active MakeMyTrip Service Tab + Traveler Type
     mode_lower = travel_mode.lower()
-    if "family" in mode_lower:
-        transport = "✈️ Direct Flight + Private Chauffeur SUV (Best for Family Comfort)"
-    elif "couple" in mode_lower:
-        transport = "✈️ Business/Premium Flight + Scenic Rail or Private Sedan"
-    elif "business" in mode_lower:
-        transport = "✈️ Non-Stop Express Flight + Airport Lounge & Metro/Cab"
-    elif "friend" in mode_lower:
-        transport = "🚆 Scenic Intercity Express Train / Budget Flight + Bike/Cab Rental"
+    if service_tab == "Flights":
+        transport = "✈️ Non-Stop / 1-Stop Smart Flight + Express Airport Transfer"
+    elif service_tab == "Trains":
+        transport = "🚆 Vande Bharat / Shatabdi / Intercity Express Rail + Station Pickup"
+    elif service_tab == "Buses":
+        transport = "🚌 Volvo Multi-Axle Sleeper / AC Seater Coach + Local Auto/Cab"
+    elif service_tab == "Cabs":
+        transport = "🚖 Outstation Chauffeur Sedan / Innova Crysta Door-to-Door"
+    elif service_tab == "Hotels":
+        transport = "🏨 4-Star / 5-Star Verified Stay + Complimentary Breakfast & Wi-Fi"
     else:
-        transport = "🚆 High-Speed Rail + Local Metro & Guided Walking Shuttle"
+        if "family" in mode_lower:
+            transport = "✈️ Direct Flight + Private Chauffeur SUV (Best for Family Comfort)"
+        elif "couple" in mode_lower:
+            transport = "✈️ Premium Flight + Scenic Rail or Private Sedan Transfer"
+        elif "business" in mode_lower:
+            transport = "✈️ Express Flight + Airport Lounge & Metro/Cab Pass"
+        elif "friend" in mode_lower:
+            transport = "🚆 Scenic Intercity Express Train / Flight + Scooter/Cab Rental"
+        else:
+            transport = "🚆 High-Speed Rail + Local Metro & Guided Walking Tour"
 
-    return pkg_name, final_price, inclusions, transport
+    return pkg_name, final_price, inclusions, transport, discount_label
 
 
 # ---------------------------------------------------------
 # 4. ML MODELS (REGRESSION, CLASSIFICATION, RECOMMENDATION)
 # ---------------------------------------------------------
 @st.cache_resource
-def train_ml_models(df: pd.DataFrame):
+def train_ml_models(df: pd.DataFrame, catalog: pd.DataFrame):
     sample_df = df.sample(n=min(len(df), 12000), random_state=42).copy()
 
     reg_features = ["Continent", "Country", "AttractionType", "VisitMode", "VisitMonth"]
@@ -427,52 +604,40 @@ def train_ml_models(df: pd.DataFrame):
     clf_model = RandomForestClassifier(n_estimators=60, max_depth=10, random_state=42, n_jobs=-1)
     clf_model.fit(X_clf, y_clf)
 
-    catalog = (
-        df.groupby(["ItemId", "AttractionName", "AttractionType", "City", "Country", "Continent"], as_index=False)
-        .agg(
-            AvgRating=("Rating", "mean"),
-            TotalVisits=("Rating", "count"),
-            TopMode=("VisitMode", lambda x: x.mode().iloc[0] if not x.mode().empty else "Family"),
-        )
-    )
-    max_visits = max(1, catalog["TotalVisits"].max())
-    catalog["PopularityScore"] = (
-        catalog["AvgRating"] * 0.7
-        + (np.log1p(catalog["TotalVisits"]) / np.log1p(max_visits)) * 1.5
-    )
-
     rec_enc = OneHotEncoder(handle_unknown="ignore")
     item_matrix = rec_enc.fit_transform(catalog[["Continent", "Country", "AttractionType", "TopMode"]])
 
-    return reg_model, enc_reg, clf_model, enc_clf, catalog, rec_enc, item_matrix
+    return reg_model, enc_reg, clf_model, enc_clf, rec_enc, item_matrix
 
 
 # ---------------------------------------------------------
-# 5. MAIN UI: MY TRAVEL PLANNER
+# 5. MAIN UI: MY TRAVEL PLANNER (MAKEMYTRIP CLONE)
 # ---------------------------------------------------------
+discovered_paths = discover_csv_files()
+tables = {name: read_csv_safe(path) for name, path in discovered_paths.items()}
+missing_tables = [t for t in REQUIRED_TABLES if t not in tables]
+
 st.markdown(
     """
-    <div class="mmt-hero">
-        <span class="mmt-badge">AI-Powered Holiday &amp; Route Engine</span>
-        <h1 style="margin: 10px 0 6px 0; font-size: 2.3rem;">✈️ My Travel Planner</h1>
-        <p style="margin: 0; font-size: 1.05rem; opacity: 0.92;">
-            Explore curated holiday packages, smart route recommendations, and ML-powered trip predictions.
-        </p>
+    <div class="mmt-navbar">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+            <div>
+                <span class="mmt-logo-pill">MY TRAVEL PLANNER</span>
+                <span style="margin-left:10px; font-size:0.85rem; opacity:0.9;">Super-App • Flights • Hotels • Holiday Packages • Trains • Cabs</span>
+                <h1 style="margin: 8px 0 4px 0; font-size: 2.2rem;">✈️ My Travel Planner</h1>
+                <p style="margin: 0; font-size: 1rem; opacity: 0.92;">
+                    Compare all world destinations, book curated holiday packages, and get ML-powered route &amp; satisfaction insights.
+                </p>
+            </div>
+        </div>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
-discovered_paths = discover_csv_files()
-tables = {name: read_csv_safe(path) for name, path in discovered_paths.items()}
-missing_tables = [t for t in REQUIRED_TABLES if t not in tables]
-
 if missing_tables:
     st.warning(
         f"⚠️ Missing CSV files in the main folder: **{', '.join(m + '.csv' for m in missing_tables)}**."
-    )
-    st.info(
-        "Upload all 9 CSV files directly into your GitHub main folder next to `app.py`, OR select and upload them below right now:"
     )
     uploaded_files = st.file_uploader(
         "📂 Select and upload your 9 CSV files (city, continent, country, item, mode, region, transaction, type, user)",
@@ -489,45 +654,101 @@ if missing_tables:
     if still_missing:
         st.stop()
 
-df = build_merged_dataset(tables)
-reg_model, enc_reg, clf_model, enc_clf, catalog, rec_enc, item_matrix = train_ml_models(df)
+df, catalog = build_complete_catalog_and_transactions(tables)
+reg_model, enc_reg, clf_model, enc_clf, rec_enc, item_matrix = train_ml_models(df, catalog)
 
-c1, c2, c3, c4, c5 = st.columns(5)
-
-with c1:
-    continents = ["All Continents"] + sorted(catalog["Continent"].unique().tolist())
-    sel_continent = st.selectbox("🌍 Region / Continent", continents)
-
-with c2:
-    if sel_continent != "All Continents":
-        avail_countries = ["All Countries"] + sorted(
-            catalog[catalog["Continent"] == sel_continent]["Country"].unique().tolist()
-        )
-    else:
-        avail_countries = ["All Countries"] + sorted(catalog["Country"].unique().tolist())
-    sel_country = st.selectbox("📍 Destination Country", avail_countries)
-
-with c3:
-    types = ["All Categories"] + sorted(catalog["AttractionType"].unique().tolist())
-    sel_type = st.selectbox("🏛️ Holiday Theme", types)
-
-with c4:
-    modes = sorted(df["VisitMode"].unique().tolist())
-    sel_mode = st.selectbox("🧳 Traveler Type", modes)
-
-with c5:
-    min_rating = st.slider("⭐ Min Rating", 1.0, 5.0, 3.5, 0.1)
-
-search_kw = st.text_input(
-    "🔍 Search Destination, City, or Landmark",
-    placeholder="Try typing beach, museum, temple, park, or a city name...",
+# MakeMyTrip Top Service Category Selector Bar
+st.markdown("### 🧭 Choose Travel Service")
+service_tab = st.radio(
+    "Service Category",
+    ["Holiday Packages", "Flights", "Hotels", "Trains", "Buses", "Cabs"],
+    horizontal=True,
+    label_visibility="collapsed",
 )
 
-tab_rec, tab_reg, tab_clf = st.tabs(
+# MakeMyTrip Multi-Column Search & Filter Widget
+f1, f2, f3, f4, f5 = st.columns([1.2, 1.4, 1.3, 1.1, 1.0])
+
+with f1:
+    origin_city = st.selectbox(
+        "🛫 FROM (Origin City)",
+        ["Bengaluru (BLR)", "Delhi (DEL)", "Mumbai (BOM)", "Chennai (MAA)", "Hyderabad (HYD)", "Kolkata (CCU)"],
+    )
+
+with f2:
+    all_countries = ["All Countries"] + sorted(catalog["Country"].unique().tolist())
+    sel_country = st.selectbox(f"📍 TO Country ({len(all_countries)-1} Countries)", all_countries)
+
+with f3:
+    if sel_country != "All Countries":
+        avail_types = ["All Themes"] + sorted(
+            catalog[catalog["Country"] == sel_country]["AttractionType"].unique().tolist()
+        )
+    else:
+        avail_types = ["All Themes"] + sorted(catalog["AttractionType"].unique().tolist())
+    sel_type = st.selectbox("🏛️ Holiday / Experience Theme", avail_types)
+
+with f4:
+    modes = sorted(df["VisitMode"].unique().tolist())
+    sel_mode = st.selectbox("🧳 Travelers & Cabin", modes)
+
+with f5:
+    max_budget = st.slider("💰 Max Budget (₹)", 10000, 100000, 85000, 2500)
+
+s1, s2, s3 = st.columns([2.2, 1.8, 1.0])
+with s1:
+    search_kw = st.text_input(
+        "🔍 Search Any Country, City, Monument, Beach, or Attraction",
+        placeholder="e.g., India, Mysore, Paris, Dubai, Bali, Beach, Temple, Museum...",
+    )
+with s2:
+    fare_type = st.radio(
+        "🏷️ Special Fare Type",
+        ["Regular", "Student", "Senior Citizen", "Armed Forces"],
+        horizontal=True,
+    )
+with s3:
+    min_rating = st.slider("⭐ Min Rating", 1.0, 5.0, 3.5, 0.1)
+
+# MakeMyTrip Promo Banners Strip
+o1, o2, o3 = st.columns(3)
+with o1:
+    st.markdown(
+        """
+        <div class="mmt-offer-card">
+            <span class="mmt-offer-code">MMTPLANNER</span> <strong>Flat 15% OFF</strong> on Domestic &amp; International Holiday Packages
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+with o2:
+    st.markdown(
+        """
+        <div class="mmt-offer-card" style="border-left-color:#10B981;">
+            <span class="mmt-offer-code">ZEROCANCEL</span> <strong>Free Date Change &amp; Zero Cancellation</strong> on Select Flights &amp; Hotels
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+with o3:
+    st.markdown(
+        """
+        <div class="mmt-offer-card" style="border-left-color:#F59E0B;">
+            <span class="mmt-offer-code">AIMATCH</span> <strong>AI Route Optimizer</strong> compares Flight + Rail + Cab combinations
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+st.markdown("<br>", unsafe_allow_html=True)
+
+# Main Application Tabs
+tab_rec, tab_reg, tab_clf, tab_dir = st.tabs(
     [
-        "🏨 Recommended Packages & Routes",
+        f"🏨 {service_tab} & Recommended Places",
         "📈 Trip Satisfaction Predictor (Regression)",
-        "🧭 Traveler Persona & Mode Matcher (Classification)",
+        "🧭 Traveler Persona Matcher (Classification)",
+        "🌍 Complete World Country & Attraction Directory",
     ]
 )
 
@@ -535,9 +756,13 @@ tab_rec, tab_reg, tab_clf = st.tabs(
 # TAB 1: RECOMMENDATION ENGINE + PACKAGES + REAL IMAGES
 # ---------------------------------------------------------
 with tab_rec:
-    q_continent = sel_continent if sel_continent != "All Continents" else catalog["Continent"].mode().iloc[0]
     q_country = sel_country if sel_country != "All Countries" else catalog["Country"].mode().iloc[0]
-    q_type = sel_type if sel_type != "All Categories" else catalog["AttractionType"].mode().iloc[0]
+    q_type = sel_type if sel_type != "All Themes" else catalog["AttractionType"].mode().iloc[0]
+    q_continent = (
+        catalog[catalog["Country"] == q_country]["Continent"].iloc[0]
+        if sel_country != "All Countries"
+        else catalog["Continent"].mode().iloc[0]
+    )
 
     query_df = pd.DataFrame(
         [
@@ -559,11 +784,9 @@ with tab_rec:
     )
 
     filtered = scored_catalog[scored_catalog["AvgRating"] >= min_rating].copy()
-    if sel_continent != "All Continents":
-        filtered = filtered[filtered["Continent"] == sel_continent]
     if sel_country != "All Countries":
         filtered = filtered[filtered["Country"] == sel_country]
-    if sel_type != "All Categories":
+    if sel_type != "All Themes":
         filtered = filtered[filtered["AttractionType"] == sel_type]
     if search_kw.strip():
         kw = search_kw.strip().lower()
@@ -574,18 +797,33 @@ with tab_rec:
             | filtered["AttractionType"].str.lower().str.contains(kw)
         ]
 
-    top_picks = filtered.sort_values(by=["MatchScore", "AvgRating"], ascending=False).head(9)
+    # Compute package prices & apply budget slider
+    pkg_details = [
+        build_travel_package(row, sel_mode, service_tab, fare_type)
+        for _, row in filtered.iterrows()
+    ]
+    if pkg_details:
+        filtered["PkgName"] = [p[0] for p in pkg_details]
+        filtered["FinalPrice"] = [p[1] for p in pkg_details]
+        filtered["Inclusions"] = [p[2] for p in pkg_details]
+        filtered["Transport"] = [p[3] for p in pkg_details]
+        filtered["DiscountLabel"] = [p[4] for p in pkg_details]
+        filtered = filtered[filtered["FinalPrice"] <= max_budget]
 
-    st.subheader(f"✨ Top Recommended Holiday Packages ({len(filtered)} matches found)")
+    top_picks = filtered.sort_values(by=["MatchScore", "AvgRating"], ascending=False).head(12)
+
+    st.subheader(
+        f"✨ Top {service_tab} from {origin_city.split(' ')[0]} ({len(filtered)} matching destinations across {filtered['Country'].nunique() if not filtered.empty else 0} countries)"
+    )
 
     if top_picks.empty:
-        st.warning("No destinations matched your exact filter combination. Try widening your Country or Rating filter.")
+        st.warning("No destinations matched your current budget or filter selection. Try increasing Max Budget or choosing 'All Countries'.")
     else:
         cols = st.columns(3)
         for idx, (_, row) in enumerate(top_picks.iterrows()):
             img_url = get_real_world_image(row["AttractionType"], row["AttractionName"])
-            pkg_name, final_price, inclusions, transport = build_travel_package(row, sel_mode)
-            match_pct = int(min(99, max(72, row["MatchScore"] * 100)))
+            match_pct = int(min(99, max(74, row["MatchScore"] * 100)))
+            disc_html = f'<span class="mmt-pill-green">{row["DiscountLabel"]}</span>' if row["DiscountLabel"] else ""
 
             with cols[idx % 3]:
                 st.markdown(
@@ -595,49 +833,56 @@ with tab_rec:
                         <div class="mmt-card-body">
                             <div>
                                 <span class="mmt-pill">{match_pct}% AI Match</span>
-                                <span class="mmt-pill">⭐ {row['AvgRating']:.1f}/5 ({row['TotalVisits']} reviews)</span>
+                                <span class="mmt-pill">⭐ {row['AvgRating']:.1f}/5 ({row['TotalVisits']})</span>
+                                {disc_html}
                             </div>
                             <div class="mmt-card-title">{row['AttractionName']}</div>
-                            <div class="mmt-card-sub">📍 {row['City']}, {row['Country']} • {row['AttractionType']}</div>
+                            <div class="mmt-card-sub">📍 {row['City']}, <strong>{row['Country']}</strong> • {row['AttractionType']}</div>
                             <div style="font-size: 0.9rem; font-weight: 700; color: #00529B !important; margin-bottom: 4px;">
-                                🎁 {pkg_name}
+                                🎁 {row['PkgName']}
                             </div>
-                            <div style="font-size: 0.82rem; color: #374151 !important; margin-bottom: 8px;">
-                                {inclusions}
+                            <div style="font-size: 0.81rem; color: #374151 !important; margin-bottom: 8px;">
+                                {row['Inclusions']}
                             </div>
-                            <div style="font-size: 0.83rem; font-weight: 600; color: #041422 !important; background: #F1F5F9; padding: 6px 10px; border-radius: 6px;">
-                                {transport}
+                            <div style="font-size: 0.82rem; font-weight: 600; color: #041422 !important; background: #F1F5F9; padding: 6px 10px; border-radius: 6px;">
+                                <strong>Best Route ({origin_city.split(' ')[0]} → {row['City']}):</strong><br>{row['Transport']}
                             </div>
                         </div>
                         <div class="mmt-price-box">
                             <div>
-                                <div style="font-size: 0.72rem; color: #6B7280 !important; text-transform: uppercase;">Starting Package</div>
-                                <div class="mmt-price">₹{final_price:,} <span style="font-size: 0.78rem; font-weight: 500; color: #4B5563 !important;">/ person</span></div>
+                                <div style="font-size: 0.72rem; color: #6B7280 !important; text-transform: uppercase;">{fare_type} Fare</div>
+                                <div class="mmt-price">₹{row['FinalPrice']:,} <span style="font-size: 0.78rem; font-weight: 500; color: #4B5563 !important;">/ person</span></div>
                             </div>
                             <div style="background: #008CFF; color: #FFFFFF !important; padding: 6px 12px; border-radius: 6px; font-weight: 700; font-size: 0.82rem;">
-                                Select Plan →
+                                Book Now →
                             </div>
                         </div>
                     </div>
                     """,
                     unsafe_allow_html=True,
                 )
+                if st.button(f"🧾 Lock Deal: {row['AttractionName'][:26]}", key=f"book_{row['ItemId']}_{idx}"):
+                    st.success(
+                        f"✅ Itinerary Locked! **{row['AttractionName']} ({row['Country']})** from **{origin_city}** | "
+                        f"**{row['PkgName']}** at **₹{row['FinalPrice']:,}/person** ({fare_type} Fare)."
+                    )
 
 # ---------------------------------------------------------
 # TAB 2: REGRESSION MODEL (SATISFACTION RATING PREDICTION)
 # ---------------------------------------------------------
 with tab_reg:
     st.subheader("📈 Predict Expected Trip Satisfaction (Random Forest Regressor)")
-    st.write("Estimate how satisfied travelers will be for a planned destination, category, and travel month.")
+    st.write("Select any country, attraction theme, traveler mode, and month to forecast satisfaction scores.")
 
     r1, r2, r3, r4 = st.columns(4)
     with r1:
-        reg_cont = st.selectbox("Continent", sorted(df["Continent"].unique()), key="reg_c")
+        reg_countries = sorted(catalog["Country"].unique())
+        reg_country = st.selectbox("Destination Country", reg_countries, key="reg_co")
     with r2:
-        reg_countries = sorted(df[df["Continent"] == reg_cont]["Country"].unique())
-        reg_country = st.selectbox("Country", reg_countries, key="reg_co")
+        reg_cont = catalog[catalog["Country"] == reg_country]["Continent"].iloc[0]
+        st.text_input("Region / Continent", value=reg_cont, disabled=True)
     with r3:
-        reg_type = st.selectbox("Attraction Category", sorted(df["AttractionType"].unique()), key="reg_t")
+        reg_type = st.selectbox("Attraction Category", sorted(catalog["AttractionType"].unique()), key="reg_t")
     with r4:
         reg_month = st.slider("Travel Month (1 = Jan, 12 = Dec)", 1, 12, 5, key="reg_m")
 
@@ -656,7 +901,7 @@ with tab_reg:
             ]
         )
         pred_rating = float(reg_model.predict(enc_reg.transform(inp))[0])
-        st.success(f"### Predicted Traveler Rating: ⭐ {pred_rating:.2f} / 5.00")
+        st.success(f"### Predicted Traveler Rating for {reg_country}: ⭐ {pred_rating:.2f} / 5.00")
         if pred_rating >= 4.2:
             st.info("High satisfaction forecast! Peak experience expected for this companion style and season.")
         else:
@@ -667,16 +912,17 @@ with tab_reg:
 # ---------------------------------------------------------
 with tab_clf:
     st.subheader("🧭 Predict Ideal Travel Companion & Mode (Random Forest Classifier)")
-    st.write("Discover which traveler segment (Family, Couples, Friends, Business, Solo) best fits a destination.")
+    st.write("Identify whether a destination is best suited for Family, Couples, Friends, Business, or Solo travelers.")
 
     cl1, cl2, cl3, cl4 = st.columns(4)
     with cl1:
-        clf_cont = st.selectbox("Target Continent", sorted(df["Continent"].unique()), key="clf_c")
-    with cl2:
-        clf_countries = sorted(df[df["Continent"] == clf_cont]["Country"].unique())
+        clf_countries = sorted(catalog["Country"].unique())
         clf_country = st.selectbox("Target Country", clf_countries, key="clf_co")
+    with cl2:
+        clf_cont = catalog[catalog["Country"] == clf_country]["Continent"].iloc[0]
+        st.text_input("Continent", value=clf_cont, disabled=True, key="clf_cont_disp")
     with cl3:
-        clf_type = st.selectbox("Experience Type", sorted(df["AttractionType"].unique()), key="clf_t")
+        clf_type = st.selectbox("Experience Type", sorted(catalog["AttractionType"].unique()), key="clf_t")
     with cl4:
         clf_month = st.slider("Planned Month", 1, 12, 10, key="clf_m")
 
@@ -699,9 +945,28 @@ with tab_clf:
             by="Confidence", ascending=False
         )
 
-        st.success(f"### Recommended Travel Group Profile: 🧳 {pred_mode}")
+        st.success(f"### Recommended Travel Group Profile for {clf_country}: 🧳 {pred_mode}")
         st.dataframe(
             prob_df.style.format({"Confidence": "{:.1%}"}),
             use_container_width=True,
             hide_index=True,
         )
+
+# ---------------------------------------------------------
+# TAB 4: COMPLETE WORLD COUNTRY & ATTRACTION DIRECTORY
+# ---------------------------------------------------------
+with tab_dir:
+    st.subheader(f"🌍 Complete Directory ({catalog['Country'].nunique()} Countries & {len(catalog)} Attractions)")
+    dir_country = st.selectbox(
+        "Filter Directory by Country",
+        ["All Countries"] + sorted(catalog["Country"].unique().tolist()),
+        key="dir_c",
+    )
+    dir_df = catalog if dir_country == "All Countries" else catalog[catalog["Country"] == dir_country]
+    st.dataframe(
+        dir_df[["Country", "Continent", "City", "AttractionName", "AttractionType", "AvgRating", "TotalVisits"]].sort_values(
+            by=["Country", "AvgRating"], ascending=[True, False]
+        ),
+        use_container_width=True,
+        hide_index=True,
+    )
