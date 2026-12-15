@@ -7,7 +7,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.preprocessing import OneHotEncoder
 
 # ---------------------------------------------------------
-# 1. PAGE CONFIG & CLEAN NATIVE STREAMLIT THEME
+# 1. PAGE CONFIG & HIGH-CONTRAST NATIVE STYLING
 # ---------------------------------------------------------
 st.set_page_config(
     page_title="My Travel Planner | Flights, Hotels & Holiday Packages",
@@ -17,30 +17,57 @@ st.set_page_config(
 )
 
 st.markdown(
-    """<style>
-.stApp { background-color: #F2F4F7; }
-div[data-testid="stVerticalBlockBorderWrapper"] {
-    background-color: #FFFFFF;
-    border-radius: 14px;
-    border: 1px solid #E5E7EB;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-}
-.stButton > button {
-    background: linear-gradient(90deg, #008CFF 0%, #0066CC 100%) !important;
-    color: #FFFFFF !important;
-    font-weight: 700 !important;
-    border: none !important;
-    border-radius: 8px !important;
-}
-.stButton > button p {
-    color: #FFFFFF !important;
-}
-</style>""",
+    """
+<style>
+    .stApp {
+        background-color: #F2F4F7;
+        color: #111827 !important;
+    }
+    p, span, label, div, li, h1, h2, h3, h4 {
+        color: #111827;
+    }
+    div[data-testid="stVerticalBlockBorderWrapper"] {
+        background-color: #FFFFFF !important;
+        border-radius: 14px !important;
+        border: 1px solid #E5E7EB !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+    }
+    .stButton > button {
+        background: linear-gradient(90deg, #008CFF 0%, #0066CC 100%) !important;
+        color: #FFFFFF !important;
+        font-weight: 700 !important;
+        border: none !important;
+        border-radius: 8px !important;
+    }
+    .stButton > button p {
+        color: #FFFFFF !important;
+    }
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 8px;
+        background-color: #FFFFFF;
+        padding: 8px;
+        border-radius: 12px;
+        border: 1px solid #E5E7EB;
+    }
+    .stTabs [data-baseweb="tab"] {
+        color: #111827 !important;
+        font-weight: 700 !important;
+        border-radius: 8px;
+    }
+    .stTabs [aria-selected="true"] {
+        background-color: #008CFF !important;
+        color: #FFFFFF !important;
+    }
+    .stTabs [aria-selected="true"] p {
+        color: #FFFFFF !important;
+    }
+</style>
+""",
     unsafe_allow_html=True,
 )
 
 # ---------------------------------------------------------
-# 2. CASE-INSENSITIVE MAIN-FOLDER & RECURSIVE CSV LOADER
+# 2. CASE-INSENSITIVE CSV DISCOVERY & SAFE ENCODING READER
 # ---------------------------------------------------------
 REQUIRED_TABLES = [
     "city",
@@ -257,12 +284,32 @@ def build_complete_catalog_and_transactions(tables):
 
     item_name_col = find_col(item_full, ["Attraction", "AttractionName", "ItemName", "Title"])
     full_items = pd.DataFrame()
-    full_items["ItemId"] = item_full[item_id_col] if item_id_col in item_full.columns else range(len(item_full))
-    full_items["AttractionName"] = item_full[item_name_col].fillna("Signature Attraction").astype(str).str.strip() if item_name_col else "Signature Attraction"
-    full_items["AttractionType"] = item_full[type_name_col].fillna("Sightseeing").astype(str).str.strip() if (type_name_col and type_name_col in item_full.columns) else "Sightseeing"
-    full_items["City"] = item_full[city_name_col].fillna("City Center").astype(str).str.strip() if (city_name_col and city_name_col in item_full.columns) else "City Center"
-    full_items["Country"] = item_full[country_name_col].fillna("International").astype(str).str.strip() if (country_name_col and country_name_col in item_full.columns) else "International"
-    full_items["Continent"] = item_full[cont_name_col].fillna("Global").astype(str).str.strip() if (cont_name_col and cont_name_col in item_full.columns) else "Global"
+    full_items["ItemId"] = item_full[item_id_col] if (item_id_col and item_id_col in item_full.columns) else range(len(item_full))
+    full_items["AttractionName"] = (
+        item_full[item_name_col].fillna("Signature Attraction").astype(str).str.strip()
+        if item_name_col
+        else "Signature Attraction"
+    )
+    full_items["AttractionType"] = (
+        item_full[type_name_col].fillna("Sightseeing").astype(str).str.strip()
+        if (type_name_col and type_name_col in item_full.columns)
+        else "Sightseeing"
+    )
+    full_items["City"] = (
+        item_full[city_name_col].fillna("City Center").astype(str).str.strip()
+        if (city_name_col and city_name_col in item_full.columns)
+        else "City Center"
+    )
+    full_items["Country"] = (
+        item_full[country_name_col].fillna("International").astype(str).str.strip()
+        if (country_name_col and country_name_col in item_full.columns)
+        else "International"
+    )
+    full_items["Continent"] = (
+        item_full[cont_name_col].fillna("Global").astype(str).str.strip()
+        if (cont_name_col and cont_name_col in item_full.columns)
+        else "Global"
+    )
 
     tx_stats = (
         clean_tx.groupby("ItemId", as_index=False)
@@ -339,7 +386,7 @@ def build_complete_catalog_and_transactions(tables):
 
 
 # ---------------------------------------------------------
-# 3. REAL-WORLD DESTINATION IMAGERY & MAKEMYTRIP PACKAGE ENGINE
+# 3. REAL-WORLD DESTINATION IMAGERY & PACKAGE ENGINE
 # ---------------------------------------------------------
 CATEGORY_IMAGES = {
     "beach": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
@@ -394,39 +441,39 @@ def build_travel_package(row, travel_mode: str, service_tab: str, fare_type: str
 
     final_price = int(base_price + (rating - 3.5) * 2800)
 
-    discount_label = ""
+    discount_label = "Regular Fare"
     if fare_type == "Student":
         final_price = int(final_price * 0.90)
         discount_label = "10% Student Fare"
     elif fare_type == "Senior Citizen":
         final_price = int(final_price * 0.88)
-        discount_label = "12% Senior Saver"
+        discount_label = "12% Senior Citizen Saver"
     elif fare_type == "Armed Forces":
         final_price = int(final_price * 0.85)
-        discount_label = "15% Forces Special"
+        discount_label = "15% Armed Forces Special"
 
     mode_lower = travel_mode.lower()
     if service_tab == "Flights":
-        transport = "✈️ Non-Stop / 1-Stop Smart Flight + Express Airport Transfer"
+        transport = "Non-Stop / 1-Stop Smart Flight + Express Airport Transfer"
     elif service_tab == "Trains":
-        transport = "🚆 Vande Bharat / Shatabdi / Intercity Express Rail + Station Pickup"
+        transport = "Vande Bharat / Shatabdi / Intercity Express Rail + Station Pickup"
     elif service_tab == "Buses":
-        transport = "🚌 Volvo Multi-Axle Sleeper / AC Seater Coach + Local Auto/Cab"
+        transport = "Volvo Multi-Axle Sleeper / AC Seater Coach + Local Cab"
     elif service_tab == "Cabs":
-        transport = "🚖 Outstation Chauffeur Sedan / Innova Crysta Door-to-Door"
+        transport = "Outstation Chauffeur Sedan / SUV Door-to-Door"
     elif service_tab == "Hotels":
-        transport = "🏨 4-Star / 5-Star Verified Stay + Complimentary Breakfast & Wi-Fi"
+        transport = "4-Star / 5-Star Verified Stay + Complimentary Breakfast & Wi-Fi"
     else:
         if "family" in mode_lower:
-            transport = "✈️ Direct Flight + Private Chauffeur SUV (Best for Family Comfort)"
+            transport = "Direct Flight + Private Chauffeur SUV (Best for Family Comfort)"
         elif "couple" in mode_lower:
-            transport = "✈️ Premium Flight + Scenic Rail or Private Sedan Transfer"
+            transport = "Premium Flight + Scenic Rail or Private Sedan Transfer"
         elif "business" in mode_lower:
-            transport = "✈️ Express Flight + Airport Lounge & Metro/Cab Pass"
+            transport = "Express Flight + Airport Lounge & Metro/Cab Pass"
         elif "friend" in mode_lower:
-            transport = "🚆 Scenic Intercity Express Train / Flight + Scooter/Cab Rental"
+            transport = "Scenic Intercity Express Train / Flight + Scooter/Cab Rental"
         else:
-            transport = "🚆 High-Speed Rail + Local Metro & Guided Walking Tour"
+            transport = "High-Speed Rail + Local Metro & Guided Walking Tour"
 
     return pkg_name, final_price, inclusions, transport, discount_label
 
@@ -461,30 +508,24 @@ def train_ml_models(df: pd.DataFrame, catalog: pd.DataFrame):
 
 
 # ---------------------------------------------------------
-# 5. MAIN UI: 100% NATIVE STREAMLIT COMPONENTS (ZERO RAW HTML)
+# 5. MAIN UI: MY TRAVEL PLANNER (100% CLEAN NATIVE COMPONENTS)
 # ---------------------------------------------------------
 discovered_paths = discover_csv_files()
 tables = {name: read_csv_safe(path) for name, path in discovered_paths.items()}
 missing_tables = [t for t in REQUIRED_TABLES if t not in tables]
 
-# Clean Native Hero Header
 with st.container(border=True):
-    h_left, h_right = st.columns([3, 1])
-    with h_left:
-        st.title("✈️ My Travel Planner")
-        st.caption("Super-App • Flights • Hotels • Holiday Packages • Trains • Buses • Cabs")
-        st.write(
-            "Compare all world destinations, lock curated holiday packages, and get ML-powered route & satisfaction insights."
-        )
-    with h_right:
-        st.metric(label="Global Coverage", value="150+ Countries", delta="AI Route Optimizer")
+    st.title("✈️ My Travel Planner")
+    st.caption(
+        "MakeMyTrip-Style Travel Super-App • Flights • Hotels • Holiday Packages • Trains • Buses • Cabs • AI ML Engine"
+    )
 
 if missing_tables:
     st.warning(
-        f"⚠️ Missing CSV files in the main folder: **{', '.join(m + '.csv' for m in missing_tables)}**."
+        "Missing CSV files in the main folder: " + ", ".join(m + ".csv" for m in missing_tables)
     )
     uploaded_files = st.file_uploader(
-        "📂 Select and upload your 9 CSV files (city, continent, country, item, mode, region, transaction, type, user)",
+        "Select and upload your 9 CSV files (city, continent, country, item, mode, region, transaction, type, user)",
         type=["csv"],
         accept_multiple_files=True,
     )
@@ -501,14 +542,12 @@ if missing_tables:
 df, catalog = build_complete_catalog_and_transactions(tables)
 reg_model, enc_reg, clf_model, enc_clf, rec_enc, item_matrix = train_ml_models(df, catalog)
 
-# Search & Filter Box
 with st.container(border=True):
-    st.subheader("🧭 Choose Travel Service")
+    st.subheader("🧭 Plan Your Trip")
     service_tab = st.radio(
-        "Service Category",
+        "Select Travel Service",
         ["Holiday Packages", "Flights", "Hotels", "Trains", "Buses", "Cabs"],
         horizontal=True,
-        label_visibility="collapsed",
     )
 
     f1, f2, f3, f4, f5 = st.columns([1.2, 1.4, 1.3, 1.1, 1.0])
@@ -521,7 +560,7 @@ with st.container(border=True):
 
     with f2:
         all_countries = ["All Countries"] + sorted(catalog["Country"].unique().tolist())
-        sel_country = st.selectbox(f"📍 TO Country ({len(all_countries)-1} Countries)", all_countries)
+        sel_country = st.selectbox("📍 TO Country (" + str(len(all_countries) - 1) + " Available)", all_countries)
 
     with f3:
         if sel_country != "All Countries":
@@ -530,7 +569,7 @@ with st.container(border=True):
             )
         else:
             avail_types = ["All Themes"] + sorted(catalog["AttractionType"].unique().tolist())
-        sel_type = st.selectbox("🏛️ Holiday / Experience Theme", avail_types)
+        sel_type = st.selectbox("🏛️ Holiday Theme", avail_types)
 
     with f4:
         modes = sorted(df["VisitMode"].unique().tolist())
@@ -554,18 +593,17 @@ with st.container(border=True):
     with s3:
         min_rating = st.slider("⭐ Min Rating", 1.0, 5.0, 3.5, 0.1)
 
-# Promo Offers Strip using Native Info/Success Boxes
-o1, o2, o3 = st.columns(3)
-with o1:
-    st.info("🎟️ **Code: MMTPLANNER** — Flat **15% OFF** on Domestic & International Holiday Packages")
-with o2:
-    st.success("✅ **Code: ZEROCANCEL** — Free Date Change & Zero Cancellation on Select Flights & Hotels")
-with o3:
-    st.warning("⚡ **Code: AIMATCH** — AI Route Optimizer compares Flight + Rail + Cab combinations")
+p1, p2, p3 = st.columns(3)
+with p1:
+    st.info("**Promo: MMTPLANNER** — Flat 15% OFF on Domestic & International Holiday Packages")
+with p2:
+    st.success("**Promo: ZEROCANCEL** — Free Date Change & Zero Cancellation on Select Bookings")
+with p3:
+    st.warning("**Promo: AIMATCH** — AI Route Optimizer compares Flight + Rail + Cab options")
 
 tab_rec, tab_reg, tab_clf, tab_dir = st.tabs(
     [
-        f"🏨 {service_tab} & Recommended Places",
+        "🏨 " + service_tab + " & Recommended Places",
         "📈 Trip Satisfaction Predictor (Regression)",
         "🧭 Traveler Persona Matcher (Classification)",
         "🌍 Complete World Country & Attraction Directory",
@@ -573,7 +611,7 @@ tab_rec, tab_reg, tab_clf, tab_dir = st.tabs(
 )
 
 # ---------------------------------------------------------
-# TAB 1: RECOMMENDATION ENGINE + PACKAGES + REAL IMAGES (NATIVE CARDS)
+# TAB 1: RECOMMENDATION ENGINE + PACKAGES + REAL IMAGES
 # ---------------------------------------------------------
 with tab_rec:
     q_country = sel_country if sel_country != "All Countries" else catalog["Country"].mode().iloc[0]
@@ -630,10 +668,11 @@ with tab_rec:
         filtered = filtered[filtered["FinalPrice"] <= max_budget]
 
     top_picks = filtered.sort_values(by=["MatchScore", "AvgRating"], ascending=False).head(12)
-
     origin_short = origin_city.split(" ")[0]
+    n_countries = filtered["Country"].nunique() if not filtered.empty else 0
+
     st.subheader(
-        f"✨ Top {service_tab} from {origin_short} ({len(filtered)} matching destinations across {filtered['Country'].nunique() if not filtered.empty else 0} countries)"
+        "✨ Top " + service_tab + " from " + origin_short + " (" + str(len(filtered)) + " destinations across " + str(n_countries) + " countries)"
     )
 
     if top_picks.empty:
@@ -643,37 +682,32 @@ with tab_rec:
         for idx, (_, row) in enumerate(top_picks.iterrows()):
             img_url = get_real_world_image(row["AttractionType"], row["AttractionName"])
             match_pct = int(min(99, max(74, row["MatchScore"] * 100)))
+            route_msg = "**Best Route (" + origin_short + " -> " + str(row["City"]) + "):** " + str(row["Transport"])
+            meta_line = (
+                "🎯 " + str(match_pct) + "% AI Match | ⭐ "
+                + f"{row['AvgRating']:.1f}" + "/5 (" + str(row["TotalVisits"]) + " reviews) | 🏷️ "
+                + str(row["DiscountLabel"])
+            )
 
             with cols[idx % 3]:
                 with st.container(border=True):
                     st.image(img_url, use_container_width=True)
+                    st.caption(meta_line)
+                    st.markdown("#### " + str(row["AttractionName"]))
+                    st.write("📍 **" + str(row["City"]) + ", " + str(row["Country"]) + "** • " + str(row["AttractionType"]))
+                    st.markdown("**🎁 " + str(row["PkgName"]) + "**")
+                    st.caption(str(row["Inclusions"]))
+                    st.info(route_msg)
 
-                    b1, b2 = st.columns(2)
-                    b1.markdown(f"🎯 **{match_pct}% AI Match**")
-                    b2.markdown(f"⭐ **{row['AvgRating']:.1f}/5** ({row['TotalVisits']})")
-
-                    st.markdown(f"#### {row['AttractionName']}")
-                    st.caption(f"📍 {row['City']}, **{row['Country']}** • {row['AttractionType']}")
-
-                    st.markdown(f"**🎁 {row['PkgName']}**")
-                    st.caption(row["Inclusions"])
-
-                    st.info(f"**Best Route ({origin_short} → {row['City']}):**
-
-{row['Transport']}")
-
-                    p_col, d_col = st.columns([1.3, 1])
-                    with p_col:
-                        st.metric(
-                            label=f"{fare_type} Fare / person",
-                            value=f"₹{row['FinalPrice']:,}",
-                            delta=row["DiscountLabel"] if row["DiscountLabel"] else None,
-                        )
-                    with d_col:
+                    price_col, btn_col = st.columns([1.2, 1.0])
+                    with price_col:
+                        st.metric(label="Starting Fare", value="₹" + f"{int(row['FinalPrice']):,}")
+                    with btn_col:
                         st.write("")
-                        if st.button("Book Now →", key=f"book_{row['ItemId']}_{idx}", use_container_width=True):
+                        btn_key = "book_" + str(row["ItemId"]) + "_" + str(idx)
+                        if st.button("Book Now →", key=btn_key, use_container_width=True):
                             st.success(
-                                f"✅ Locked! **{row['AttractionName']}** ({row['Country']}) at **₹{row['FinalPrice']:,}/person**."
+                                "Locked: " + str(row["AttractionName"]) + " (" + str(row["Country"]) + ") at ₹" + f"{int(row['FinalPrice']):,}" + "/person"
                             )
 
 # ---------------------------------------------------------
@@ -710,7 +744,7 @@ with tab_reg:
             ]
         )
         pred_rating = float(reg_model.predict(enc_reg.transform(inp))[0])
-        st.success(f"### Predicted Traveler Rating for {reg_country}: ⭐ {pred_rating:.2f} / 5.00")
+        st.success("### Predicted Traveler Rating for " + str(reg_country) + ": ⭐ " + f"{pred_rating:.2f}" + " / 5.00")
         if pred_rating >= 4.2:
             st.info("High satisfaction forecast! Peak experience expected for this companion style and season.")
         else:
@@ -754,7 +788,7 @@ with tab_clf:
             by="Confidence", ascending=False
         )
 
-        st.success(f"### Recommended Travel Group Profile for {clf_country}: 🧳 {pred_mode}")
+        st.success("### Recommended Travel Group Profile for " + str(clf_country) + ": 🧳 " + str(pred_mode))
         st.dataframe(
             prob_df.style.format({"Confidence": "{:.1%}"}),
             use_container_width=True,
@@ -765,7 +799,7 @@ with tab_clf:
 # TAB 4: COMPLETE WORLD COUNTRY & ATTRACTION DIRECTORY
 # ---------------------------------------------------------
 with tab_dir:
-    st.subheader(f"🌍 Complete Directory ({catalog['Country'].nunique()} Countries & {len(catalog)} Attractions)")
+    st.subheader("🌍 Complete Directory (" + str(catalog["Country"].nunique()) + " Countries & " + str(len(catalog)) + " Attractions)")
     dir_country = st.selectbox(
         "Filter Directory by Country",
         ["All Countries"] + sorted(catalog["Country"].unique().tolist()),
